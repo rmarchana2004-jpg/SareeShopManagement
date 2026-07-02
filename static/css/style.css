@@ -1,0 +1,54 @@
+body{
+    margin:0;
+    background:#f4f4f4;
+    font-family:Arial;
+}
+
+.container{
+
+    width:80%;
+    margin:auto;
+    text-align:center;
+    margin-top:80px;
+
+}
+
+h1{
+
+    color:#800020;
+    font-size:42px;
+
+}
+
+h3{
+
+    color:gray;
+    margin-bottom:50px;
+
+}
+
+.buttons a{
+
+    text-decoration:none;
+
+    background:#800020;
+
+    color:white;
+
+    padding:15px 30px;
+
+    margin:10px;
+
+    border-radius:8px;
+
+    display:inline-block;
+
+    font-size:18px;
+
+}
+
+.buttons a:hover{
+
+    background:#a52a2a;
+
+}

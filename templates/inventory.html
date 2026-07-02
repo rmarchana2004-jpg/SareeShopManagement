@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Inventory Management</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Inventory Management</h1>
+
+    <!-- Upload Inventory -->
+    <form action="/upload_inventory" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".xlsx">
+        <button type="submit">Upload Inventory Excel</button>
+    </form>
+
+    <br>
+
+    <!-- Search -->
+    <form action="/inventory" method="get">
+
+        <input
+            type="text"
+            name="keyword"
+            placeholder="Search by Product ID, Name, Category or Brand"
+            value="{{ keyword }}"
+            style="width:300px; padding:8px;">
+
+        <button type="submit">Search</button>
+
+        <a href="/inventory">
+            <button type="button">Clear</button>
+        </a>
+
+    </form>
+
+    <br>
+    {% if low_stock %}
+
+<h2 style="color:red;">⚠ Low Stock Alert</h2>
+
+<table border="1" width="60%">
+
+<tr>
+    <th>Product ID</th>
+    <th>Product Name</th>
+    <th>Quantity</th>
+</tr>
+
+{% for item in low_stock %}
+
+<tr style="background-color:#ffe6e6;">
+    <td>{{ item.product_id }}</td>
+    <td>{{ item.product_name }}</td>
+    <td>{{ item.quantity }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+{% endif %}
+
+    <!-- Inventory Table -->
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+
+        <thead>
+            <tr>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Brand</th>
+                <th>Color</th>
+                <th>Pattern</th>
+                <th>Purchase Price</th>
+                <th>Selling Price</th>
+                <th>Quantity</th>
+                <th>Supplier</th>
+                <th>Date Purchased</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% if items %}
+
+            {% for item in items %}
+
+            <tr>
+
+                <td>{{ item.product_id }}</td>
+                <td>{{ item.product_name }}</td>
+                <td>{{ item.category }}</td>
+                <td>{{ item.brand }}</td>
+                <td>{{ item.color }}</td>
+                <td>{{ item.pattern }}</td>
+                <td>{{ item.purchase_price }}</td>
+                <td>{{ item.selling_price }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.supplier }}</td>
+                <td>{{ item.date_purchased }}</td>
+                <td>
+                    <a href="/edit/{{ item.product_id }}">
+                        <button>Edit</button>
+                    </a>
+                </td>
+
+                <td>
+                    <a href="/delete/{{ item.product_id }}"
+                       onclick="return confirm('Are you sure you want to delete this product?');">
+                        <button>Delete</button>
+                    </a>
+                </td>
+
+
+            </tr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <tr>
+                <td colspan="13" align="center">
+                    No products found.
+                </td>
+            </tr>
+
+        {% endif %}
+
+        </tbody>
+
+    </table>
+
+    <br>
+
+    <a href="/">⬅ Back to Home</a>
+
+</div>
+
+</body>
+</html>
