@@ -26,8 +26,17 @@ class Sales(Base):
 
     product_id = Column(String)
     product_name = Column(String)
-    quantity = Column(Integer)
-    selling_price = Column(Float)
-    total_amount = Column(Float)
-    customer_name = Column(String)
+
     sale_date = Column(String)
+
+    quantity = Column(Integer)
+
+    actual_selling_price = Column(Float)
+
+    discount_per_item = Column(Float)
+    total_discount = Column(Float)
+
+    profit_per_item = Column(Float)
+    total_profit = Column(Float)
+
+    remaining_stock = Column(Integer)

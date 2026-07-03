@@ -13,10 +13,14 @@ from app.database import engine
 from app import models
 from app.inventory import router as inventory_router
 from app.sales import router as sales_router
+from app.dashboard import router as dashboard_router
+from app.analytics import router as analytics_router
 
 app = FastAPI(title="Saree Shop Management")
 app.include_router(inventory_router)
 app.include_router(sales_router)
+app.include_router(dashboard_router)
+app.include_router(analytics_router)
 
 models.Base.metadata.create_all(bind=engine)
 
